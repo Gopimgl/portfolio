@@ -1,1 +1,632 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Code2, 
+  Database, 
+  Server, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Github, 
+  ExternalLink, 
+  Download,
+  ChevronDown,
+  Menu,
+  X,
+  Coffee,
+  Zap,
+  Target,
+  Award,
+  Calendar,
+  BookOpen,
+  Users,
+  Briefcase
+} from 'lucide-react';
 
+export default function Portfolio() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+      
+      // Update active section based on scroll position
+      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+      const current = sections.find(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  const skills = [
+    { name: 'Core Java', level: 90, category: 'Languages' },
+    { name: 'Spring Boot', level: 75, category: 'Frameworks' },
+    { name: 'MySQL', level: 80, category: 'Databases' },
+    { name: 'REST APIs', level: 85, category: 'Architecture' },
+    { name: 'Data Structures', level: 88, category: 'Algorithms' },
+    { name: 'System Design', level: 70, category: 'Architecture' },
+    { name: 'Git', level: 85, category: 'Tools' },
+    { name: 'Maven', level: 80, category: 'Tools' }
+  ];
+
+  const projects = [
+    {
+      title: 'E-Commerce Backend',
+      subtitle: 'Java + Spring Boot',
+      description: 'A comprehensive e-commerce backend system implementing product management, shopping cart functionality, order processing, and secure payment integration. Features include RESTful APIs, JWT authentication, role-based access control, and comprehensive error handling.',
+      tech: ['Java', 'Spring Boot', 'MySQL', 'JPA', 'JWT', 'Maven'],
+      github: 'https://github.com/Gopimgl/your-ecommerce-repo',
+      features: ['RESTful API Design', 'JWT Authentication', 'Role-based Access', 'Payment Integration'],
+      status: 'Production Ready'
+    },
+    {
+      title: 'Employee Management API',
+      subtitle: 'Enterprise Solution',
+      description: 'Robust REST API for employee record management with advanced features including pagination, search functionality, CSV import/export capabilities, and comprehensive input validation with transactional database operations.',
+      tech: ['Java', 'Spring Boot', 'H2 Database', 'Maven', 'JUnit'],
+      github: 'https://github.com/Gopimgl/employee-api',
+      features: ['Advanced Search', 'CSV Operations', 'Data Validation', 'Unit Testing'],
+      status: 'College Project'
+    },
+    {
+      title: 'DSA Problem Solutions',
+      subtitle: 'Algorithm Mastery',
+      description: 'Comprehensive collection of Data Structures and Algorithms problems with optimized solutions in Java. Each solution includes detailed explanations, time/space complexity analysis, and multiple approaches for comparison.',
+      tech: ['Java', 'Algorithms', 'Data Structures', 'Problem Solving'],
+      github: 'https://github.com/Gopimgl/dsa',
+      features: ['Complexity Analysis', 'Multiple Solutions', 'Detailed Comments', 'Topic Organization'],
+      status: 'Ongoing Practice'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+      }`}>
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Code2 className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold">M Gopi</h1>
+                <p className="text-xs text-slate-400">Backend Developer</p>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              {['home', 'about', 'skills', 'projects', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className={`text-sm font-medium transition-colors duration-200 hover:text-blue-400 ${
+                    activeSection === item ? 'text-blue-400' : 'text-slate-300'
+                  }`}
+                >
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </button>
+              ))}
+              <button className="bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg transition-all duration-200 flex items-center space-x-2">
+                <Download className="w-4 h-4" />
+                <span>Resume</span>
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-slate-800 transition-colors"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-slate-700">
+              <div className="flex flex-col space-y-4 mt-4">
+                {['home', 'about', 'skills', 'projects', 'contact'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item)}
+                    className="text-left text-slate-300 hover:text-blue-400 transition-colors"
+                  >
+                    {item.charAt(0).toUpperCase() + item.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2 text-blue-400">
+                <Zap className="w-5 h-5" />
+                <span className="text-sm font-medium">Available for Opportunities</span>
+              </div>
+              <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
+                Hi, I'm{' '}
+                <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                  Gopi
+                </span>
+              </h1>
+              <p className="text-xl text-slate-300 leading-relaxed">
+                Backend Developer specializing in Java ecosystem. I craft robust, scalable backend systems 
+                with clean architecture and modern design patterns.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-3 rounded-lg font-medium hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              >
+                Get In Touch
+              </button>
+              <button 
+                onClick={() => scrollToSection('projects')}
+                className="border border-slate-600 px-8 py-3 rounded-lg font-medium hover:bg-slate-800 transition-all duration-300"
+              >
+                View Projects
+              </button>
+            </div>
+
+            <div className="flex items-center space-x-6 text-sm text-slate-400">
+              <div className="flex items-center space-x-2">
+                <Phone className="w-4 h-4" />
+                <span>+91 63803 29573</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <MapPin className="w-4 h-4" />
+                <span>India</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-8 rounded-2xl shadow-2xl border border-slate-600">
+              <div className="space-y-6">
+                <div className="flex items-center space-x-3">
+                  <Award className="w-6 h-6 text-blue-400" />
+                  <h3 className="text-xl font-semibold">Quick Facts</h3>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-3">
+                    <BookOpen className="w-5 h-5 text-purple-400 mt-1" />
+                    <div>
+                      <p className="font-medium">Education</p>
+                      <p className="text-sm text-slate-400">B.E. Computer Science</p>
+                      <p className="text-sm text-slate-400">C. Abdul Hakeem College • CGPA 8.41</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-3">
+                    <Briefcase className="w-5 h-5 text-green-400 mt-1" />
+                    <div>
+                      <p className="font-medium">Role</p>
+                      <p className="text-sm text-slate-400">Backend Developer (Fresher)</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-3">
+                    <Target className="w-5 h-5 text-orange-400 mt-1" />
+                    <div>
+                      <p className="font-medium">Specialties</p>
+                      <p className="text-sm text-slate-400">Core Java, Spring Boot, DSA</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <ChevronDown className="w-6 h-6 text-slate-400" />
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">About Me</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Passionate about building reliable backend systems with clean, maintainable code
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <p className="text-lg text-slate-300 leading-relaxed">
+                I am a fresh backend developer with strong foundations in Core Java and a passion for 
+                building reliable, scalable backend systems. My journey in software development has been 
+                driven by curiosity and a love for problem-solving.
+              </p>
+              
+              <p className="text-lg text-slate-300 leading-relaxed">
+                During my college years, I led a team project where I gained valuable experience in 
+                project management and collaborative development. I enjoy breaking down complex problems 
+                into clean, testable components and am actively expanding my expertise in Spring, 
+                Spring Boot, and microservices architecture.
+              </p>
+
+              <div className="grid grid-cols-2 gap-6 mt-8">
+                <div className="text-center p-4 bg-slate-800 rounded-lg">
+                  <Coffee className="w-8 h-8 text-blue-400 mx-auto mb-2" />
+                  <p className="font-semibold">Problem Solver</p>
+                  <p className="text-sm text-slate-400">Love tackling complex challenges</p>
+                </div>
+                <div className="text-center p-4 bg-slate-800 rounded-lg">
+                  <Users className="w-8 h-8 text-purple-400 mx-auto mb-2" />
+                  <p className="font-semibold">Team Player</p>
+                  <p className="text-sm text-slate-400">Led college project team</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-8 rounded-2xl border border-slate-600">
+              <h3 className="text-xl font-semibold mb-6">Education & Background</h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <BookOpen className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Bachelor of Engineering</h4>
+                    <p className="text-slate-400">Computer Science & Engineering</p>
+                    <p className="text-sm text-slate-500">C. Abdul Hakeem College of Engineering and Technology</p>
+                    <div className="flex items-center space-x-4 mt-2">
+                      <span className="text-sm bg-slate-700 px-2 py-1 rounded">CGPA: 8.41</span>
+                      <span className="text-sm bg-slate-700 px-2 py-1 rounded">April 2023</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-slate-600 pt-6">
+                  <h4 className="font-semibold mb-3">Languages</h4>
+                  <div className="flex space-x-3">
+                    <span className="bg-slate-700 px-3 py-1 rounded-full text-sm">English</span>
+                    <span className="bg-slate-700 px-3 py-1 rounded-full text-sm">Tamil</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-6 bg-slate-800/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Skills & Expertise</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Comprehensive technical skills focused on backend development and system architecture
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+              <h3 className="text-2xl font-semibold mb-8">Technical Proficiency</h3>
+              <div className="space-y-6">
+                {skills.map((skill, index) => (
+                  <div key={index} className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">{skill.name}</span>
+                      <span className="text-sm text-slate-400">{skill.level}%</span>
+                    </div>
+                    <div className="w-full bg-slate-700 rounded-full h-2">
+                      <div 
+                        className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-1000 ease-out"
+                        style={{ width: `${skill.level}%` }}
+                      ></div>
+                    </div>
+                    <span className="text-xs text-slate-500">{skill.category}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-6 rounded-xl border border-slate-600">
+                <div className="flex items-center space-x-3 mb-4">
+                  <Code2 className="w-6 h-6 text-blue-400" />
+                  <h4 className="text-lg font-semibold">Languages & Frameworks</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {['Java', 'Spring Boot', 'Spring Framework', 'Hibernate/JPA'].map((tech) => (
+                    <span key={tech} className="bg-slate-700 px-3 py-2 rounded-lg text-sm text-center">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-6 rounded-xl border border-slate-600">
+                <div className="flex items-center space-x-3 mb-4">
+                  <Database className="w-6 h-6 text-purple-400" />
+                  <h4 className="text-lg font-semibold">Databases & Tools</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {['MySQL', 'H2 Database', 'Maven', 'Git'].map((tech) => (
+                    <span key={tech} className="bg-slate-700 px-3 py-2 rounded-lg text-sm text-center">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-6 rounded-xl border border-slate-600">
+                <div className="flex items-center space-x-3 mb-4">
+                  <Server className="w-6 h-6 text-green-400" />
+                  <h4 className="text-lg font-semibold">Architecture & Design</h4>
+                </div>
+                <div className="space-y-2 text-sm text-slate-300">
+                  <p>• RESTful API Design & Implementation</p>
+                  <p>• Data Structures & Algorithms</p>
+                  <p>• Object-Oriented Programming</p>
+                  <p>• System Design Fundamentals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Showcase of backend development projects demonstrating technical expertise and problem-solving skills
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <div key={index} className="bg-gradient-to-r from-slate-800 to-slate-700 rounded-xl border border-slate-600 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded-full">
+                      {project.status}
+                    </span>
+                    <div className="flex space-x-2">
+                      <a 
+                        href={project.github} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="p-2 hover:bg-slate-600 rounded-lg transition-colors"
+                      >
+                        <Github className="w-4 h-4" />
+                      </a>
+                      <button className="p-2 hover:bg-slate-600 rounded-lg transition-colors">
+                        <ExternalLink className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                  <p className="text-blue-400 text-sm mb-4">{project.subtitle}</p>
+                  <p className="text-slate-300 text-sm mb-6 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="text-sm font-semibold mb-2">Key Features</h4>
+                      <div className="grid grid-cols-2 gap-2">
+                        {project.features.map((feature, idx) => (
+                          <span key={idx} className="text-xs bg-slate-700 px-2 py-1 rounded">
+                            {feature}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-semibold mb-2">Technologies</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tech.map((tech, idx) => (
+                          <span key={idx} className="text-xs bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-300 px-2 py-1 rounded">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-8 rounded-xl border border-slate-600 max-w-2xl mx-auto">
+              <h3 className="text-xl font-semibold mb-4">Open for Collaboration</h3>
+              <p className="text-slate-300 mb-6">
+                I'm actively seeking opportunities to contribute to backend development projects, 
+                microservices architecture, and Java-focused applications. Available for internships, 
+                entry-level positions, and freelance work.
+              </p>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200"
+              >
+                Let's Work Together
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 bg-slate-800/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Ready to discuss opportunities, collaborations, or just have a chat about backend development
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-semibold mb-6">Let's Connect</h3>
+                <p className="text-slate-300 mb-8">
+                  I'm open to internships, entry-level backend developer positions, and freelance projects. 
+                  Feel free to reach out if you'd like to discuss opportunities or collaborate on interesting projects.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                <div className="flex items-center space-x-4 p-4 bg-slate-800 rounded-lg">
+                  <Mail className="w-6 h-6 text-blue-400" />
+                  <div>
+                    <p className="font-medium">Email</p>
+                    <a href="mailto:gopimaniganga@gmail.com" className="text-slate-400 hover:text-blue-400 transition-colors">
+                      gopimaniganga@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-4 p-4 bg-slate-800 rounded-lg">
+                  <Phone className="w-6 h-6 text-purple-400" />
+                  <div>
+                    <p className="font-medium">Phone</p>
+                    <p className="text-slate-400">+91 63803 29573</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-4 p-4 bg-slate-800 rounded-lg">
+                  <Github className="w-6 h-6 text-green-400" />
+                  <div>
+                    <p className="font-medium">GitHub</p>
+                    <a href="https://github.com/Gopimgl" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-green-400 transition-colors">
+                      github.com/Gopimgl
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-4 p-4 bg-slate-800 rounded-lg">
+                  <MapPin className="w-6 h-6 text-orange-400" />
+                  <div>
+                    <p className="font-medium">Location</p>
+                    <p className="text-slate-400">India</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-slate-800 to-slate-700 p-8 rounded-xl border border-slate-600">
+              <h3 className="text-xl font-semibold mb-6">Send a Message</h3>
+              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Your Name</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-400 transition-colors"
+                    placeholder="Enter your name"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Email Address</label>
+                  <input 
+                    type="email" 
+                    className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-400 transition-colors"
+                    placeholder="Enter your email"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Subject</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-400 transition-colors"
+                    placeholder="What's this about?"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Message</label>
+                  <textarea 
+                    rows={5}
+                    className="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-400 transition-colors resize-none"
+                    placeholder="Hi Gopi, I would like to discuss..."
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-slate-700">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div className="flex items-center space-x-2 mb-4 md:mb-0">
+              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Code2 className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-semibold">M Gopi</span>
+            </div>
+            
+            <div className="flex items-center space-x-6">
+              <a href="mailto:gopimaniganga@gmail.com" className="text-slate-400 hover:text-blue-400 transition-colors">
+                <Mail className="w-5 h-5" />
+              </a>
+              <a href="https://github.com/Gopimgl" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-green-400 transition-colors">
+                <Github className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+          
+          <div className="mt-8 pt-8 border-t border-slate-700 text-center text-slate-400">
+            <p className="text-sm">
+              © 2024 M Gopi. Built with React, TypeScript & Tailwind CSS.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
